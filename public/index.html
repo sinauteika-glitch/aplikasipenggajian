@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aplikasi Penggajian - Pendidikan</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  </head>
+  <body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+      <div class="loading-content">
+        <div class="spinner"></div>
+        <p>Memuat Aplikasi Penggajian...</p>
+      </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-container">
+      <div class="login-card">
+        <div class="login-header">
+          <h1>🎓 Aplikasi Penggajian</h1>
+          <p>Sistem Manajemen Penggajian untuk Lembaga Pendidikan</p>
+        </div>
+        <form id="loginForm" class="login-form">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              required
+              placeholder="Masukkan username"
+            />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              required
+              placeholder="Masukkan password"
+            />
+          </div>
+          <button type="submit" class="btn-primary btn-login">
+            <span class="btn-text">Login</span>
+            <div class="btn-loading hidden">
+              <div class="spinner-small"></div>
+              <span>Memproses...</span>
+            </div>
+          </button>
+          <div class="login-demo">
+            <p><strong>Demo Accounts:</strong></p>
+            <p>Admin: admin / password</p>
+            <p>HR: hrd / password</p>
+          </div>
+        </form>
+        <div id="loginMessage" class="message hidden"></div>
+      </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="appScreen" class="app-container hidden">
+      <!-- Header -->
+      <header class="app-header">
+        <div class="header-left">
+          <button id="sidebarToggle" class="sidebar-toggle">☰</button>
+          <h1>🎓 Aplikasi Penggajian Pendidikan</h1>
+        </div>
+        <div class="header-right">
+          <span id="userInfo" class="user-info"></span>
+          <button id="logoutBtn" class="btn-secondary btn-sm">Logout</button>
+        </div>
+      </header>
+
+      <!-- Sidebar -->
+      <nav id="sidebar" class="sidebar">
+        <div class="sidebar-menu">
+          <div class="menu-section">
+            <h3>UTAMA</h3>
+            <a href="#dashboard" class="menu-item active" data-tab="dashboard">
+              📊 Dashboard
+            </a>
+            <a href="#attendance" class="menu-item" data-tab="attendance">
+              📅 Absensi
+            </a>
+          </div>
+
+          <div class="menu-section">
+            <h3>MANAJEMEN</h3>
+            <a href="#employees" class="menu-item" data-tab="employees">
+              👥 Data Karyawan
+            </a>
+            <a href="#payroll" class="menu-item" data-tab="payroll">
+              💰 Penggajian
+            </a>
+            <a href="#loans" class="menu-item" data-tab="loans"> 🏦 Kasbon </a>
+          </div>
+
+          <div class="menu-section">
+            <h3>LAPORAN</h3>
+            <a href="#reports" class="menu-item" data-tab="reports">
+              📈 Laporan
+            </a>
+            <a href="#slips" class="menu-item" data-tab="slips">
+              🧾 Slip Gaji
+            </a>
+          </div>
+
+          <div class="menu-section admin-only hidden">
+            <h3>ADMIN</h3>
+            <a href="#backup" class="menu-item" data-tab="backup">
+              💾 Backup
+            </a>
+            <a href="#users" class="menu-item" data-tab="users">
+              👤 User Management
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Dashboard Tab -->
+        <div id="dashboard-tab" class="tab-content active">
+          <div class="tab-header">
+            <h2>📊 Dashboard</h2>
+            <p>Overview sistem penggajian</p>
+          </div>
+          <div class="dashboard-stats" id="dashboardStats">
+            <!-- Stats will be loaded here -->
+          </div>
+          <div class="recent-activities">
+            <h3>Aktivitas Terbaru</h3>
+            <div id="recentActivities">
+              <!-- Activities will be loaded here -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Attendance Tab -->
+        <div id="attendance-tab" class="tab-content">
+          <!-- Content will be loaded by attendance.js -->
+        </div>
+
+        <!-- Employees Tab -->
+        <div id="employees-tab" class="tab-content">
+          <!-- Content will be loaded by employees_enhanced.js -->
+        </div>
+
+        <!-- Payroll Tab -->
+        <div id="payroll-tab" class="tab-content">
+          <!-- Content will be loaded by payroll_enhanced.js -->
+        </div>
+
+        <!-- Loans Tab - TAMBAHKAN INI -->
+        <div id="loans-tab" class="tab-content">
+          <!-- Content will be loaded by loans.js -->
+        </div>
+
+        <!-- Reports Tab -->
+        <div id="reports-tab" class="tab-content">
+          <!-- Content will be loaded by reports.js -->
+        </div>
+
+        <!-- Slips Tab -->
+        <div id="slips-tab" class="tab-content">
+          <!-- Content will be loaded by reports.js -->
+        </div>
+
+        <!-- Backup Tab -->
+        <div id="backup-tab" class="tab-content">
+          <!-- Content will be loaded by admin.js -->
+        </div>
+
+        <!-- Users Tab -->
+        <div id="users-tab" class="tab-content">
+          <!-- Content will be loaded by admin.js -->
+        </div>
+      </main>
+    </div>
+
+    <!-- Scripts - LOAD SEKALI SAJA di akhir body -->
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/employees_enhanced.js"></script>
+    <script src="js/attendance.js"></script>
+    <script src="js/payroll_enhanced.js"></script>
+    <script src="js/loans.js"></script>
+    <script src="js/reports.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>
